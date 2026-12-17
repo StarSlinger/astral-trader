@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07080d">
+  <title>Astral Trader</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="splash" role="status" aria-live="polite">
+    <strong>Astral Trader</strong>
+    <p id="splash-text">Starting Astral Trader…</p>
+  </div>
+  <div class="shell">
+    <header class="status" id="status" hidden>
+      <div class="sector"><span>Sector</span><b id="st-sector">1</b></div>
+      <div class="plane"><span>Plane</span><b id="st-plane">Material Plane</b></div>
+      <div class="marks"><span>Marks</span><b id="st-marks">0</b></div>
+      <div class="holds"><span>Holds</span><b id="st-holds">0/0</b></div>
+      <div class="turns"><span>Turns</span><b id="st-turns">0</b></div>
+    </header>
+    <main id="main"></main>
+    <details class="qa" id="qa" hidden>
+      <summary>QA</summary>
+      <p id="qa-version"></p>
+      <p id="qa-seed"></p>
+      <p id="qa-plane"></p>
+      <button type="button" data-act="reset">Reset this game</button>
+    </details>
+    <nav class="tabs" id="tabs" hidden>
+      <button type="button" data-act="tab" data-screen="here">Here</button>
+      <button type="button" data-act="tab" data-screen="trade">Trade</button>
+      <button type="button" data-act="tab" data-screen="map">Map</button>
+      <button type="button" data-act="tab" data-screen="land">Land</button>
+      <button type="button" data-act="tab" data-screen="more">More</button>
+    </nav>
+  </div>
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+      <div class="row">
+        <button type="button" class="primary" id="modal-yes" data-act="modal-yes">Confirm</button>
+        <button type="button" id="modal-no" data-act="modal-no">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="noscript">Astral Trader needs JavaScript for the phone page.</p></noscript>
+  <script>window.ASTRAL_STATIC = true;</script>
+  <script src="app.js"></script>
+  <script src="pyodide-boot.js"></script>
+</body>
+</html>
